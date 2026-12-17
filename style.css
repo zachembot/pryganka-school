@@ -153,6 +153,10 @@ html.a11y-mode a:not(.btn) {
   text-underline-offset: 3px;
 }
 
+html.a11y-mode #theme-toggle {
+  display: none;
+}
+
 *,
 *::before,
 *::after {
