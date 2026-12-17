@@ -226,8 +226,8 @@
             <button type="button" class="btn btn-danger btn-sm" data-bell-del="${idx}">Удалить</button>
           </div>
         </div>
-      `;
-      })
+      `
+      )
       .join("");
 
     container.querySelectorAll("[data-bell-num]").forEach((el) => {
@@ -332,8 +332,8 @@
           </div>
           <button type="button" class="btn btn-danger btn-sm" data-lesson-del="${idx}">Удалить</button>
         </div>
-      `;
-      })
+      `
+      )
       .join("");
 
     container.querySelectorAll("[data-lesson-idx]").forEach((el) => {
@@ -546,8 +546,8 @@
             </div>
           </div>
         </div>
-      `;
-      })
+      `
+      )
       .join("");
 
     container.querySelectorAll("[data-proj-field]").forEach((el) => {
@@ -640,8 +640,8 @@
             </div>
           </div>
         </div>
-      `;
-      })
+      `
+      )
       .join("");
 
     container.querySelectorAll("[data-teacher-field]").forEach((el) => {
@@ -718,8 +718,8 @@
             </div>
           </div>
         </div>
-      `;
-      })
+      `
+      )
       .join("");
 
     container.querySelectorAll("[data-doc-field]").forEach((el) => {
