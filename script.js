@@ -54,6 +54,39 @@
     return "";
   }
 
+  function renderVideoHtml(rawUrl, title) {
+    const url = safeUrl(rawUrl);
+    if (!url) return "";
+
+    // VK Видео: vk.com/video-123_456 или vkvideo.ru/video-123_456
+    const vkMatch = url.match(/(?:vk\.com|vkvideo\.ru)\/video(-?\d+)_(\d+)/i);
+    if (vkMatch) {
+      const src = `https://vk.com/video_ext.php?oid=${vkMatch[1]}&id=${vkMatch[2]}`;
+      return `<div class="video-wrap"><iframe src="${escapeHtml(src)}" title="${escapeHtml(title || "Видео")}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+
+    // Rutube: rutube.ru/video/<id>/ или rutube.ru/shorts/<id>/
+    const rutubeMatch = url.match(/rutube\.ru\/(?:video|shorts)\/([a-zA-Z0-9_-]+)/i);
+    if (rutubeMatch) {
+      const src = `https://rutube.ru/play/embed/${rutubeMatch[1]}/`;
+      return `<div class="video-wrap"><iframe src="${escapeHtml(src)}" title="${escapeHtml(title || "Видео")}" allow="clipboard-write; autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+
+    // YouTube: youtube.com/watch?v=..., youtu.be/..., youtube.com/shorts/...
+    const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/i);
+    if (ytMatch) {
+      const src = `https://www.youtube.com/embed/${ytMatch[1]}`;
+      return `<div class="video-wrap"><iframe src="${escapeHtml(src)}" title="${escapeHtml(title || "Видео")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+    }
+
+    // Прямой видеофайл (.mp4, .webm, .ogg)
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+      return `<div class="video-wrap"><video controls preload="metadata" src="${escapeHtml(url)}"></video></div>`;
+    }
+
+    return `<div style="margin-top: 10px;"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">Смотреть видео</a></div>`;
+  }
+
   // 1. Версия для слабовидящих и тёмная тема
   function initTheme() {
     const btn = document.getElementById("theme-toggle");
@@ -438,6 +471,7 @@
               </div>
               <h3 class="news-title">${escapeHtml(item.title)}</h3>
               <p class="news-text">${escapeHtml(item.text)}</p>
+              ${renderVideoHtml(item.video, item.title)}
             </div>
           </article>
         `;
@@ -508,6 +542,7 @@
               <div class="project-author">${escapeHtml(proj.author)}</div>
               <h3 class="news-title">${escapeHtml(proj.title)}</h3>
               <p class="news-text">${escapeHtml(proj.description)}</p>
+              ${renderVideoHtml(proj.video, proj.title)}
             </div>
           </article>
         `;

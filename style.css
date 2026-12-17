@@ -126,7 +126,8 @@ html.a11y-mode .media-placeholder,
 html.a11y-mode .hero-media,
 html.a11y-mode .news-thumb,
 html.a11y-mode .project-thumb,
-html.a11y-mode .teacher-photo {
+html.a11y-mode .teacher-photo,
+html.a11y-mode .video-wrap {
   display: none !important;
 }
 
@@ -762,6 +763,23 @@ html.a11y-mode .tag {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.95rem;
+}
+
+.video-wrap {
+  margin-top: 12px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000000;
+  aspect-ratio: 16 / 9;
+}
+
+.video-wrap iframe,
+.video-wrap video {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 /* Карточки новостей с фото */

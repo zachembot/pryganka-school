@@ -448,6 +448,10 @@
                 </div>
               </div>
             </div>
+            <div class="field field-full">
+              <label>Видео (необязательно: ссылка на VK, Rutube, YouTube или путь к .mp4)</label>
+              <input type="text" value="${escapeHtml(item.video || "")}" placeholder="Например: https://vk.com/video-123_456 или https://rutube.ru/video/..." data-news-field="video" data-idx="${idx}">
+            </div>
           </div>
         </div>
       `;
@@ -543,6 +547,10 @@
                   ${proj.image ? `<img src="${escapeHtml(proj.image)}" alt="Предпросмотр"><span>Фото добавлено</span>` : ""}
                 </div>
               </div>
+            </div>
+            <div class="field field-full">
+              <label>Видео (необязательно: ссылка на VK, Rutube, YouTube или путь к .mp4)</label>
+              <input type="text" value="${escapeHtml(proj.video || "")}" placeholder="Например: https://vk.com/video-123_456 или https://rutube.ru/video/..." data-proj-field="video" data-idx="${idx}">
             </div>
           </div>
         </div>
@@ -818,7 +826,8 @@
       tag: state.newsTags[0] || "Объявление",
       title: "Новая новость",
       text: "Напишите здесь текст объявления...",
-      image: ""
+      image: "",
+      video: ""
     });
     saveDraft();
     renderNewsEditor();
@@ -829,7 +838,8 @@
       title: "Новый проект",
       author: "Ученик, 7 класс",
       description: "Короткое описание работы...",
-      image: ""
+      image: "",
+      video: ""
     });
     saveDraft();
     renderProjectsEditor();
