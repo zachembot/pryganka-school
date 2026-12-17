@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Редактор сайта школы</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (localStorage.getItem("school_theme") === "dark") {
+      document.documentElement.classList.add("dark-theme");
+    }
+  </script>
+</head>
+<body>
+  <header class="editor-bar">
+    <div class="container editor-bar-inner">
+      <div>
+        <strong>Редактор сайта школы</strong>
+        <div id="editor-status" class="editor-status">Готов к работе</div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="editor-theme-toggle" class="btn btn-sm">Тёмная тема</button>
+        <a href="index.html?preview=1" target="_blank" class="btn btn-soft btn-sm">Предпросмотр</a>
+        <a href="index.html" class="btn btn-sm">Открыть сайт</a>
+        <label class="btn btn-sm" for="upload-data-input" style="margin: 0;">
+          Загрузить файл data.js
+        </label>
+        <input type="file" id="upload-data-input" accept=".js" hidden>
+        <button type="button" id="reset-draft-btn" class="btn btn-sm">
+          Сбросить правки
+        </button>
+        <button type="button" id="download-data-btn" class="btn btn-primary btn-sm">
+          Скачать готовый data.js
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container editor-main">
+    <div class="notice-banner">
+      <strong>Как обновить сайт:</strong> внесите нужные изменения ниже (правки автоматически сохраняются в вашем браузере), затем нажмите <strong>«Скачать готовый data.js»</strong> и замените этим файлом старый файл <code>data.js</code> в папке сайта.
+    </div>
+
+    <!-- 1. О школе -->
+    <section class="editor-section">
+      <h2>1. Основные сведения о школе</h2>
+      <p class="editor-hint">Название, короткое приветствие на главной странице и ссылка на официальную страницу.</p>
+      <div class="form-grid">
+        <div class="field field-full">
+          <label for="ed-school-name">Полное название школы</label>
+          <input type="text" id="ed-school-name" placeholder="Например: МБОУ «Берёзовская школа»">
+        </div>
+        <div class="field">
+          <label for="ed-school-short">Короткое название (для шапки)</label>
+          <input type="text" id="ed-school-short" placeholder="Например: Берёзовская школа">
+        </div>
+        <div class="field">
+          <label for="ed-school-gosweb">Ссылка на Госвеб / официальный портал</label>
+          <input type="url" id="ed-school-gosweb" placeholder="https://...">
+        </div>
+        <div class="field field-full">
+          <label for="ed-school-tagline">Короткое описание (1–2 строки)</label>
+          <textarea id="ed-school-tagline"></textarea>
+        </div>
+        <div class="field field-full">
+          <label for="ed-school-hero">Фотография здания школы (необязательно)</label>
+          <div class="photo-control">
+            <div class="photo-control-row">
+              <input type="text" id="ed-school-hero" placeholder="Вставьте ссылку на фото или выберите файл с компьютера">
+              <label class="btn btn-soft btn-sm" for="ed-school-hero-file" style="margin: 0;">Выбрать фото</label>
+              <input type="file" id="ed-school-hero-file" accept="image/*" hidden>
+              <button type="button" id="ed-school-hero-clear" class="btn btn-danger btn-sm">Удалить фото</button>
+            </div>
+            <div id="ed-school-hero-preview" class="photo-preview-box" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Расписание звонков -->
+    <section class="editor-section">
+      <h2>2. Расписание звонков</h2>
+      <p class="editor-hint">По этому времени работает живой таймер на главной странице.</p>
+      <div id="ed-bells-list" class="stack"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" id="add-bell-btn" class="btn btn-soft btn-sm">+ Добавить звонок</button>
+      </div>
+    </section>
+
+    <!-- 3. Расписание уроков -->
+    <section class="editor-section">
+      <h2>3. Расписание уроков по классам и дням</h2>
+      <p class="editor-hint">Выберите класс и день недели, чтобы изменить список уроков.</p>
+
+      <div class="form-grid" style="margin-bottom: 16px;">
+        <div class="field">
+          <label for="ed-class-select">Класс</label>
+          <select id="ed-class-select"></select>
+        </div>
+        <div class="field">
+          <label for="ed-day-select">День недели</label>
+          <select id="ed-day-select"></select>
+        </div>
+      </div>
+
+      <div class="header-actions" style="margin-bottom: 16px;">
+        <button type="button" id="add-class-btn" class="btn btn-sm">+ Добавить класс</button>
+        <button type="button" id="remove-class-btn" class="btn btn-danger btn-sm">Удалить выбранный класс</button>
+      </div>
+
+      <div id="ed-lessons-list" class="stack"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" id="add-lesson-btn" class="btn btn-soft btn-sm">+ Добавить урок</button>
+      </div>
+    </section>
+
+    <!-- 4. Новости -->
+    <section class="editor-section">
+      <h2>4. Новости и объявления</h2>
+      <p class="editor-hint">Новые записи лучше добавлять сверху или указывать актуальную дату.</p>
+      <div id="ed-news-list" class="stack"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" id="add-news-btn" class="btn btn-soft btn-sm">+ Добавить новость</button>
+      </div>
+    </section>
+
+    <!-- 5. Проекты учеников -->
+    <section class="editor-section">
+      <h2>5. Проекты и достижения учеников</h2>
+      <p class="editor-hint">Расскажите о работах ребят, конкурсах и школьных инициативах.</p>
+      <div id="ed-projects-list" class="stack"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" id="add-project-btn" class="btn btn-soft btn-sm">+ Добавить проект</button>
+      </div>
+    </section>
+
+    <!-- 6. Педагоги -->
+    <section class="editor-section">
+      <h2>6. Педагогический коллектив</h2>
+      <p class="editor-hint">ФИО учителей, должность или предмет, стаж и фотография.</p>
+      <div id="ed-teachers-list" class="stack"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" id="add-teacher-btn" class="btn btn-soft btn-sm">+ Добавить педагога</button>
+      </div>
+    </section>
+
+    <!-- 7. Документы -->
+    <section class="editor-section">
+      <h2>7. Документы и сведения</h2>
+      <p class="editor-hint">Ссылки на PDF-файлы устава, лицензии, учебного плана и других документов.</p>
+      <div id="ed-docs-list" class="stack"></div>
+      <div style="margin-top: 14px;">
+        <button type="button" id="add-doc-btn" class="btn btn-soft btn-sm">+ Добавить документ</button>
+      </div>
+    </section>
+
+    <!-- 8. Контакты -->
+    <section class="editor-section">
+      <h2>8. Контакты и подпись</h2>
+      <p class="editor-hint">Адрес, телефон, почта, ссылки на соцсети и подпись в нижней части сайта.</p>
+      <div class="form-grid">
+        <div class="field field-full">
+          <label for="ed-contact-address">Адрес школы</label>
+          <input type="text" id="ed-contact-address">
+        </div>
+        <div class="field">
+          <label for="ed-contact-phone">Телефон</label>
+          <input type="text" id="ed-contact-phone">
+        </div>
+        <div class="field">
+          <label for="ed-contact-email">Электронная почта</label>
+          <input type="email" id="ed-contact-email">
+        </div>
+        <div class="field">
+          <label for="ed-contact-vk">Ссылка на ВКонтакте</label>
+          <input type="url" id="ed-contact-vk" placeholder="https://vk.com/...">
+        </div>
+        <div class="field">
+          <label for="ed-contact-tg">Ссылка на Telegram</label>
+          <input type="url" id="ed-contact-tg" placeholder="https://t.me/...">
+        </div>
+        <div class="field field-full">
+          <label for="ed-contact-map">Подсказка о том, как добраться</label>
+          <textarea id="ed-contact-map"></textarea>
+        </div>
+        <div class="field">
+          <label for="ed-contact-lat">Широта на карте</label>
+          <input type="text" id="ed-contact-lat" placeholder="53.9634">
+        </div>
+        <div class="field">
+          <label for="ed-contact-lon">Долгота на карте</label>
+          <input type="text" id="ed-contact-lon" placeholder="80.8067">
+        </div>
+        <div class="field field-full">
+          <label for="ed-contact-dev">Подпись разработчика внизу сайта</label>
+          <input type="text" id="ed-contact-dev">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

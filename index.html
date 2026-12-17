@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сельская школа — официальный сайт</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Применяем сохранённую тему и режим для слабовидящих до отрисовки страницы
+    if (localStorage.getItem("school_theme") === "dark") {
+      document.documentElement.classList.add("dark-theme");
+    }
+    if (localStorage.getItem("school_a11y_mode") === "1") {
+      document.documentElement.classList.add("a11y-mode");
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">Ш</span>
+        <span id="header-short-name">Сельская школа</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#schedule">Расписание</a>
+        <a href="#news">Новости</a>
+        <a href="#projects">Проекты</a>
+        <a href="#teachers">Педагоги</a>
+        <a href="#documents">Документы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-sm"
+          aria-pressed="false"
+        >
+          Тёмная тема
+        </button>
+        <button
+          type="button"
+          id="a11y-toggle"
+          class="btn btn-sm a11y-toggle"
+          aria-pressed="false"
+        >
+          Версия для слабовидящих
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="preview-banner" class="preview-banner" hidden>
+    <div class="container preview-banner-inner">
+      <span><strong>Режим предпросмотра черновика:</strong> показаны несохранённые правки из редактора.</span>
+      <a href="editor.html" class="btn btn-sm">Вернуться в редактор</a>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero-блок -->
+    <section class="hero">
+      <div class="container hero-grid fade-in">
+        <div>
+          <h1 id="school-name" class="hero-title">[НАЗВАНИЕ ШКОЛЫ]</h1>
+          <p id="school-tagline" class="hero-tagline">
+            Короткое описание школы загружается...
+          </p>
+          <div class="hero-actions">
+            <a href="#schedule" class="btn btn-primary">Расписание</a>
+            <a href="#news" class="btn">Новости</a>
+            <a href="#contacts" class="btn">Контакты</a>
+          </div>
+        </div>
+
+        <div id="hero-media" class="hero-media" aria-label="Фотография здания школы">
+          <!-- Заполняется через script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Расписание звонков и уроков -->
+    <section id="schedule" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Учебный процесс</span>
+          <h2 class="section-title">Расписание звонков и уроков</h2>
+          <p class="section-desc">
+            Актуальное время уроков и перемен, а также расписание занятий по классам и дням недели.
+          </p>
+        </div>
+
+        <!-- Живой таймер -->
+        <div class="timer-card" aria-live="polite">
+          <div>
+            <div id="timer-status" class="timer-status-label">Статус учебного дня</div>
+            <h3 id="timer-headline" class="timer-headline">Загрузка таймера...</h3>
+            <p id="timer-sub" class="timer-sub"></p>
+          </div>
+          <div class="timer-countdown">
+            <div id="timer-clock" class="timer-clock">--:--</div>
+            <div id="timer-caption" class="timer-clock-caption">до звонка</div>
+          </div>
+        </div>
+
+        <div class="schedule-layout">
+          <div class="card">
+            <h3 class="card-title">Расписание звонков</h3>
+            <ul id="bells-list" class="bells-list"></ul>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Уроки по классам</h3>
+            <div id="class-tabs" class="tabs-group" role="tablist" aria-label="Выбор класса"></div>
+            <div id="day-tabs" class="tabs-group" role="tablist" aria-label="Выбор дня недели"></div>
+            <ul id="lessons-list" class="lessons-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Новости и объявления -->
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Жизнь школы</span>
+          <h2 class="section-title">Новости и объявления</h2>
+          <p class="section-desc">
+            Важные сообщения для родителей и учеников, школьные события и успехи на олимпиадах.
+          </p>
+        </div>
+        <div id="news-filters" class="tabs-group" role="tablist" aria-label="Фильтр новостей"></div>
+        <div id="news-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Проекты и достижения -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Гордость школы</span>
+          <h2 class="section-title">Проекты и достижения учеников</h2>
+          <p class="section-desc">
+            Исследовательские работы, творческие инициативы и полезные дела наших ребят.
+          </p>
+        </div>
+        <div id="projects-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Педагогический коллектив -->
+    <section id="teachers" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Наша команда</span>
+          <h2 class="section-title">Педагогический коллектив</h2>
+          <p class="section-desc">
+            Учителя, которые помогают ребятам открывать новое и добиваться успехов.
+          </p>
+        </div>
+        <div id="teachers-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Документы и сведения -->
+    <section id="documents" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Официальная информация</span>
+          <h2 class="section-title">Документы и сведения</h2>
+          <p class="section-desc">
+            Основные документы образовательной организации и ссылка на официальную страницу.
+          </p>
+        </div>
+
+        <div id="docs-list" class="docs-list"></div>
+
+        <div class="gosweb-box">
+          <div>
+            <strong>Официальная страница школы (Госвеб)</strong>
+            <div class="doc-note">Сведения об образовательной организации и государственные сервисы</div>
+          </div>
+          <a id="gosweb-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Перейти на портал
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Связь с нами</span>
+          <h2 class="section-title">Контакты</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="card">
+            <div class="contact-list">
+              <div>
+                <div class="contact-label">Адрес</div>
+                <div id="contact-address" class="contact-value">[АДРЕС]</div>
+              </div>
+              <div>
+                <div class="contact-label">Телефон</div>
+                <div class="contact-value"><a id="contact-phone" href="tel:">[ТЕЛЕФОН]</a></div>
+              </div>
+              <div>
+                <div class="contact-label">Электронная почта</div>
+                <div class="contact-value"><a id="contact-email" href="mailto:">[EMAIL]</a></div>
+              </div>
+            </div>
+
+            <div class="social-links" id="social-links"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Как нас найти</h3>
+            <div id="map-container"></div>
+            <p id="contact-map-note" class="section-desc" style="font-size: 0.92rem;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© <span id="footer-year"></span> <span id="footer-school-name">Сельская школа</span></div>
+      <div>
+        Разработка: <span id="footer-developer">[ИМЯ / НИК]</span> ·
+        <a href="editor.html">Редактор сайта</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
