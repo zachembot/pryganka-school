@@ -741,6 +741,11 @@ html.a11y-mode .site-header {
   color: var(--tag-olympiad-text);
 }
 
+.tag-custom {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 html.a11y-mode .tag {
   background: #ffffff;
   color: #000000;

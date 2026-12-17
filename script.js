@@ -391,7 +391,8 @@
   function getTagClass(tag) {
     if (tag === "Олимпиада") return "tag-olympiad";
     if (tag === "Событие") return "tag-event";
-    return "tag-announcement";
+    if (tag === "Объявление") return "tag-announcement";
+    return "tag-custom";
   }
 
   function renderNews() {
@@ -400,7 +401,14 @@
     const items = Array.isArray(data.news) ? data.news : [];
     if (!grid) return;
 
-    const filterTags = ["Все", "Объявление", "Событие", "Олимпиада"];
+    const configuredTags = Array.isArray(data.newsTags) && data.newsTags.length
+      ? data.newsTags
+      : ["Объявление", "Событие", "Олимпиада"];
+    const uniqueTags = [];
+    configuredTags.forEach((t) => {
+      if (t && !uniqueTags.includes(t)) uniqueTags.push(t);
+    });
+    const filterTags = ["Все", ...uniqueTags];
     let activeTag = "Все";
 
     function drawNews() {

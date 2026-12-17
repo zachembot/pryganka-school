@@ -119,6 +119,16 @@
     <section class="editor-section">
       <h2>4. Новости и объявления</h2>
       <p class="editor-hint">Новые записи лучше добавлять сверху или указывать актуальную дату.</p>
+
+      <div class="item-box" style="margin-bottom: 16px;">
+        <strong>Темы (категории) новостей</strong>
+        <div id="ed-news-tags-list" class="tabs-group" style="margin-bottom: 0;"></div>
+        <div class="photo-control-row">
+          <input type="text" id="ed-new-tag-input" placeholder="Новая тема (например: Спорт или Конкурс)" style="flex: 1; min-width: 180px; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);">
+          <button type="button" id="add-news-tag-btn" class="btn btn-soft btn-sm">+ Добавить тему</button>
+        </div>
+      </div>
+
       <div id="ed-news-list" class="stack"></div>
       <div style="margin-top: 14px;">
         <button type="button" id="add-news-btn" class="btn btn-soft btn-sm">+ Добавить новость</button>

@@ -5,6 +5,7 @@
   const BASE_KEY = "school_editor_base_v1";
   const THEME_KEY = "school_theme";
   const DEFAULT_DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
+  const DEFAULT_NEWS_TAGS = ["Объявление", "Событие", "Олимпиада"];
 
   function initTheme() {
     const btn = document.getElementById("editor-theme-toggle");
@@ -71,6 +72,7 @@
     d.schedule.classes = Array.isArray(d.schedule.classes) ? d.schedule.classes : ["5 класс"];
     d.schedule.days = Array.isArray(d.schedule.days) && d.schedule.days.length ? d.schedule.days : [...DEFAULT_DAYS];
     d.schedule.lessons = d.schedule.lessons || {};
+    d.newsTags = Array.isArray(d.newsTags) && d.newsTags.length ? d.newsTags : [...DEFAULT_NEWS_TAGS];
     d.news = Array.isArray(d.news) ? d.news : [];
     d.projects = Array.isArray(d.projects) ? d.projects : [];
     d.teachers = Array.isArray(d.teachers) ? d.teachers : [];
@@ -224,8 +226,8 @@
             <button type="button" class="btn btn-danger btn-sm" data-bell-del="${idx}">Удалить</button>
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     container.querySelectorAll("[data-bell-num]").forEach((el) => {
@@ -330,8 +332,8 @@
           </div>
           <button type="button" class="btn btn-danger btn-sm" data-lesson-del="${idx}">Удалить</button>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     container.querySelectorAll("[data-lesson-idx]").forEach((el) => {
@@ -352,14 +354,60 @@
     });
   }
 
-  // 4. Новости
+  // 4. Новости и темы новостей
+  function renderNewsTagsEditor() {
+    const container = document.getElementById("ed-news-tags-list");
+    if (!container) return;
+
+    container.innerHTML = state.newsTags
+      .map(
+        (tag, idx) => `
+        <span class="btn btn-sm" style="cursor: default;">
+          <span>${escapeHtml(tag)}</span>
+          <button
+            type="button"
+            aria-label="Удалить тему ${escapeHtml(tag)}"
+            data-tag-del="${idx}"
+            style="border: 0; background: transparent; color: var(--danger); font-weight: 700; cursor: pointer; padding: 0 2px;"
+          >×</button>
+        </span>
+      `
+      )
+      .join("");
+
+    container.querySelectorAll("[data-tag-del]").forEach((el) => {
+      el.onclick = () => {
+        if (state.newsTags.length <= 1) {
+          setStatus("Должна остаться хотя бы одна тема новостей.", true);
+          return;
+        }
+        const idx = Number(el.getAttribute("data-tag-del"));
+        state.newsTags.splice(idx, 1);
+        saveDraft();
+        renderNewsTagsEditor();
+        renderNewsEditor();
+      };
+    });
+  }
+
   function renderNewsEditor() {
     const container = document.getElementById("ed-news-list");
     if (!container) return;
 
     container.innerHTML = state.news
-      .map(
-        (item, idx) => `
+      .map((item, idx) => {
+        const optionsList = [...state.newsTags];
+        if (item.tag && !optionsList.includes(item.tag)) {
+          optionsList.push(item.tag);
+        }
+        const optionsHtml = optionsList
+          .map(
+            (tag) =>
+              `<option value="${escapeHtml(tag)}" ${item.tag === tag ? "selected" : ""}>${escapeHtml(tag)}</option>`
+          )
+          .join("");
+
+        return `
         <div class="item-box">
           <div class="item-box-head">
             <strong>Новость #${idx + 1}</strong>
@@ -371,11 +419,9 @@
               <input type="date" value="${escapeHtml(item.date)}" data-news-field="date" data-idx="${idx}">
             </div>
             <div class="field">
-              <label>Метка</label>
+              <label>Тема</label>
               <select data-news-field="tag" data-idx="${idx}">
-                <option value="Объявление" ${item.tag === "Объявление" ? "selected" : ""}>Объявление</option>
-                <option value="Событие" ${item.tag === "Событие" ? "selected" : ""}>Событие</option>
-                <option value="Олимпиада" ${item.tag === "Олимпиада" ? "selected" : ""}>Олимпиада</option>
+                ${optionsHtml}
               </select>
             </div>
             <div class="field field-full">
@@ -404,8 +450,8 @@
             </div>
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     container.querySelectorAll("[data-news-field]").forEach((el) => {
@@ -500,8 +546,8 @@
             </div>
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     container.querySelectorAll("[data-proj-field]").forEach((el) => {
@@ -594,8 +640,8 @@
             </div>
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     container.querySelectorAll("[data-teacher-field]").forEach((el) => {
@@ -672,8 +718,8 @@
             </div>
           </div>
         </div>
-      `
-      )
+      `;
+      })
       .join("");
 
     container.querySelectorAll("[data-doc-field]").forEach((el) => {
@@ -700,6 +746,7 @@
     renderBellsEditor();
     renderScheduleSelectors();
     renderLessonsEditor();
+    renderNewsTagsEditor();
     renderNewsEditor();
     renderProjectsEditor();
     renderTeachersEditor();
@@ -750,11 +797,25 @@
     renderLessonsEditor();
   };
 
+  document.getElementById("add-news-tag-btn").onclick = () => {
+    const input = document.getElementById("ed-new-tag-input");
+    if (!input) return;
+    const val = input.value.trim();
+    if (!val) return;
+    if (!state.newsTags.includes(val)) {
+      state.newsTags.push(val);
+      saveDraft();
+      renderNewsTagsEditor();
+      renderNewsEditor();
+    }
+    input.value = "";
+  };
+
   document.getElementById("add-news-btn").onclick = () => {
     const today = new Date().toISOString().slice(0, 10);
     state.news.unshift({
       date: today,
-      tag: "Объявление",
+      tag: state.newsTags[0] || "Объявление",
       title: "Новая новость",
       text: "Напишите здесь текст объявления...",
       image: ""
