@@ -563,26 +563,13 @@
 
     const mapContainer = document.getElementById("map-container");
     if (mapContainer) {
-      const lat = parseFloat(c.mapLat) || 53.9634;
-      const lon = parseFloat(c.mapLon) || 80.8067;
-      const dLat = 0.01;
-      const dLon = 0.02;
-      const bbox = `${(lon - dLon).toFixed(4)}%2C${(lat - dLat).toFixed(4)}%2C${(lon + dLon).toFixed(4)}%2C${(lat + dLat).toFixed(4)}`;
-      const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lon}`;
-      const openUrl = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
+      const addressQuery = c.address || "Алтайский край, Крутихинский район, село Прыганка, Крутихинская улица, 1";
+      const yandexUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(addressQuery)}`;
 
       mapContainer.innerHTML = `
-        <div class="map-frame-wrap">
-          <iframe
-            class="map-frame"
-            title="Карта расположения школы"
-            loading="lazy"
-            src="${embedUrl}"
-          ></iframe>
-        </div>
-        <div style="margin-bottom: 10px;">
-          <a href="${openUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm">
-            Открыть большую карту
+        <div style="margin: 12px 0 14px;">
+          <a href="${yandexUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Открыть школу на Яндекс Картах
           </a>
         </div>
       `;
