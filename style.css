@@ -3,15 +3,15 @@
    ========================================================================== */
 
 :root {
-  --bg: #f8fafc;
+  --bg: #fafaf9;
   --surface: #ffffff;
-  --surface-alt: #f1f5f9;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #e2e8f0;
-  --accent: #1e3a8a;
-  --accent-hover: #172554;
-  --accent-soft: #eff6ff;
+  --surface-alt: #f4f4f1;
+  --text: #1c1917;
+  --text-muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #166534;
+  --accent-hover: #14532d;
+  --accent-soft: #dcfce7;
   --tag-announcement-bg: #fef3c7;
   --tag-announcement-text: #92400e;
   --tag-event-bg: #e0f2fe;
@@ -24,7 +24,7 @@
   --success-soft: #f0fdf4;
   --radius: 14px;
   --radius-sm: 9px;
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+  --shadow: 0 1px 3px rgba(28, 25, 23, 0.05), 0 8px 24px rgba(28, 25, 23, 0.04);
   --max-width: 1120px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
@@ -32,21 +32,21 @@
 /* Тёмная тема */
 html.dark-theme:not(.a11y-mode) {
   color-scheme: dark;
-  --bg: #0b1120;
-  --surface: #111827;
-  --surface-alt: #1e293b;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --border: #263244;
-  --accent: #60a5fa;
-  --accent-hover: #93c5fd;
-  --accent-soft: rgba(59, 130, 246, 0.16);
+  --bg: #0c1210;
+  --surface: #131c18;
+  --surface-alt: #1b2822;
+  --text: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border: #263830;
+  --accent: #34d399;
+  --accent-hover: #6ee7b7;
+  --accent-soft: rgba(52, 211, 153, 0.15);
   --tag-announcement-bg: rgba(245, 158, 11, 0.18);
   --tag-announcement-text: #fcd34d;
   --tag-event-bg: rgba(14, 165, 233, 0.18);
   --tag-event-text: #7dd3fc;
-  --tag-olympiad-bg: rgba(34, 197, 94, 0.18);
-  --tag-olympiad-text: #86efac;
+  --tag-olympiad-bg: rgba(52, 211, 153, 0.18);
+  --tag-olympiad-text: #6ee7b7;
   --danger: #f87171;
   --danger-soft: rgba(239, 68, 68, 0.16);
   --success: #4ade80;
@@ -61,48 +61,48 @@ html.dark-theme:not(.a11y-mode) .btn {
 }
 
 html.dark-theme:not(.a11y-mode) .btn:hover {
-  background: #273549;
+  background: #23332c;
 }
 
 html.dark-theme:not(.a11y-mode) .field input,
 html.dark-theme:not(.a11y-mode) .field select,
 html.dark-theme:not(.a11y-mode) .field textarea {
-  background: #0f172a;
+  background: #0f1714;
   color: var(--text);
   border-color: var(--border);
 }
 
 html.dark-theme:not(.a11y-mode) .site-header {
-  background: rgba(11, 17, 32, 0.9);
+  background: rgba(12, 18, 16, 0.9);
 }
 
 html.dark-theme:not(.a11y-mode) .btn-primary {
-  background: #2563eb;
-  border-color: #2563eb;
+  background: #059669;
+  border-color: #059669;
   color: #ffffff;
 }
 
 html.dark-theme:not(.a11y-mode) .btn-primary:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
+  background: #047857;
+  border-color: #047857;
 }
 
 html.dark-theme:not(.a11y-mode) .btn-soft:hover {
-  background: rgba(59, 130, 246, 0.25);
-  color: #bfdbfe;
+  background: rgba(52, 211, 153, 0.24);
+  color: #a7f3d0;
 }
 
 html.dark-theme:not(.a11y-mode) .gosweb-box {
-  border-color: rgba(59, 130, 246, 0.35);
+  border-color: rgba(52, 211, 153, 0.35);
 }
 
 html.dark-theme:not(.a11y-mode) .btn-danger {
   border-color: rgba(248, 113, 113, 0.35);
 }
 
-/* Режим для слабовидящих */
+/* Режим для слабовидящих (высокий контраст, крупный читаемый шрифт) */
 html.a11y-mode {
-  font-size: 20px;
+  font-size: 18px;
   --bg: #ffffff;
   --surface: #ffffff;
   --surface-alt: #f3f4f6;
@@ -110,15 +110,22 @@ html.a11y-mode {
   --text-muted: #111827;
   --border: #000000;
   --accent: #000000;
-  --accent-hover: #1f2937;
+  --accent-hover: #262626;
   --accent-soft: #e5e7eb;
   --shadow: none;
+}
+
+html.a11y-mode body {
+  line-height: 1.75;
+  letter-spacing: 0.015em;
 }
 
 html.a11y-mode img,
 html.a11y-mode .media-placeholder,
 html.a11y-mode .hero-media,
-html.a11y-mode .map-frame-wrap {
+html.a11y-mode .news-thumb,
+html.a11y-mode .project-thumb,
+html.a11y-mode .teacher-photo {
   display: none !important;
 }
 
@@ -126,7 +133,14 @@ html.a11y-mode .hero-grid {
   grid-template-columns: 1fr;
 }
 
-html.a11y-mode a {
+html.a11y-mode .card,
+html.a11y-mode .doc-item,
+html.a11y-mode .btn,
+html.a11y-mode .tab-btn {
+  border: 2px solid #000000;
+}
+
+html.a11y-mode a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -191,7 +205,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(248, 250, 252, 0.92);
+  background: rgba(250, 250, 249, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -256,6 +270,10 @@ html.a11y-mode .site-header {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.mobile-menu-btn {
+  display: none;
 }
 
 /* Кнопки */
@@ -556,6 +574,20 @@ html.a11y-mode .site-header {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 14px;
+}
+
+.tabs-scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+}
+
+.tabs-scroll .tab-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 0.86rem;
 }
 
 .tab-btn {
@@ -1133,7 +1165,31 @@ html.a11y-mode .tag {
     grid-template-columns: 1fr 1fr;
   }
 
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
   .nav-links {
     display: none;
+    width: 100%;
+    order: 4;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 10px 0 4px;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-links a:hover {
+    background: var(--surface-alt);
   }
 }

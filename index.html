@@ -23,7 +23,7 @@
         <span id="header-short-name">Сельская школа</span>
       </a>
 
-      <nav class="nav-links" aria-label="Основная навигация">
+      <nav id="main-nav" class="nav-links" aria-label="Основная навигация">
         <a href="#schedule">Расписание</a>
         <a href="#news">Новости</a>
         <a href="#projects">Проекты</a>
@@ -33,6 +33,15 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="btn btn-sm mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          Меню
+        </button>
         <button
           type="button"
           id="theme-toggle"
@@ -114,7 +123,7 @@
 
           <div class="card">
             <h3 class="card-title">Уроки по классам</h3>
-            <div id="class-tabs" class="tabs-group" role="tablist" aria-label="Выбор класса"></div>
+            <div id="class-tabs" class="tabs-group tabs-scroll" role="tablist" aria-label="Выбор класса"></div>
             <div id="day-tabs" class="tabs-group" role="tablist" aria-label="Выбор дня недели"></div>
             <ul id="lessons-list" class="lessons-list"></ul>
           </div>
