@@ -76,7 +76,8 @@ html.dark-theme:not(.a11y-mode) .site-header {
   background: rgba(12, 18, 16, 0.9);
 }
 
-html.dark-theme:not(.a11y-mode) .btn-primary {
+html.dark-theme:not(.a11y-mode) .btn-primary,
+html.dark-theme:not(.a11y-mode) .brand-mark {
   background: #059669;
   border-color: #059669;
   color: #ffffff;
