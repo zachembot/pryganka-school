@@ -140,6 +140,13 @@ html.a11y-mode .tab-btn {
   border: 2px solid #000000;
 }
 
+html.a11y-mode .a11y-toggle[aria-pressed="true"],
+html.a11y-mode .btn-primary,
+html.a11y-mode .tab-btn[aria-selected="true"] {
+  background: #000000;
+  color: #ffffff;
+}
+
 html.a11y-mode a:not(.btn) {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -272,7 +279,7 @@ html.a11y-mode .site-header {
   flex-wrap: wrap;
 }
 
-.mobile-menu-btn {
+.btn.mobile-menu-btn {
   display: none;
 }
 
@@ -513,9 +520,13 @@ html.a11y-mode .site-header {
 /* Расписание */
 .schedule-layout {
   display: grid;
-  grid-template-columns: 320px 1fr;
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+}
+
+.schedule-layout > * {
+  min-width: 0;
 }
 
 .card {
@@ -1165,7 +1176,7 @@ html.a11y-mode .tag {
     grid-template-columns: 1fr 1fr;
   }
 
-  .mobile-menu-btn {
+  .btn.mobile-menu-btn {
     display: inline-flex;
   }
 
