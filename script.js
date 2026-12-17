@@ -77,10 +77,12 @@
   function initMobileMenu() {
     const btn = document.getElementById("mobile-menu-toggle");
     const nav = document.getElementById("main-nav");
+    const header = document.querySelector(".site-header");
     if (!btn || !nav) return;
 
     btn.addEventListener("click", function () {
       const open = nav.classList.toggle("is-open");
+      if (header) header.classList.toggle("menu-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "Закрыть" : "Меню";
     });
@@ -88,6 +90,7 @@
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", function () {
         nav.classList.remove("is-open");
+        if (header) header.classList.remove("menu-open");
         btn.setAttribute("aria-expanded", "false");
         btn.textContent = "Меню";
       });

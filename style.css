@@ -1203,8 +1203,67 @@ html.a11y-mode .tag {
 }
 
 @media (max-width: 640px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .header-inner {
+    min-height: 52px;
+    padding: 8px 0;
+    gap: 8px;
+  }
+
+  .brand {
+    font-size: 0.98rem;
+  }
+
+  .site-header:not(.menu-open) .header-actions > #theme-toggle,
+  .site-header:not(.menu-open) .header-actions > #a11y-toggle {
+    display: none;
+  }
+
+  .site-header.menu-open .header-actions {
+    width: 100%;
+    order: 5;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .site-header.menu-open .mobile-menu-btn {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+  }
+
+  .hero {
+    padding: 28px 0 36px;
+  }
+
   .section {
-    padding: 44px 0;
+    padding: 34px 0;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .timer-card {
+    padding: 14px 16px;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .lesson-row {
+    grid-template-columns: 26px 1fr auto;
+    gap: 8px;
+    padding: 10px;
+    font-size: 0.92rem;
+  }
+
+  .lesson-num {
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
   }
 
   .cards-grid,
