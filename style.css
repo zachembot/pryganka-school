@@ -590,8 +590,33 @@ html.a11y-mode .site-header {
 .tabs-scroll {
   flex-wrap: nowrap;
   overflow-x: auto;
-  padding-bottom: 6px;
+  padding-bottom: 10px;
   scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.tabs-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.tabs-scroll::-webkit-scrollbar-track {
+  background: var(--surface-alt);
+  border-radius: 999px;
+}
+
+.tabs-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.tabs-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.tabs-scroll::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .tabs-scroll .tab-btn {
