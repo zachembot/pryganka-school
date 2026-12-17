@@ -591,8 +591,13 @@ html.a11y-mode .site-header {
   flex-wrap: nowrap;
   overflow-x: auto;
   padding-bottom: 10px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .tabs-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
 }
 
 .tabs-scroll::-webkit-scrollbar {
