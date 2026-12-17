@@ -2,6 +2,7 @@
   "use strict";
 
   const DRAFT_KEY = "school_editor_draft_v1";
+  const BASE_KEY = "school_editor_base_v1";
   const THEME_KEY = "school_theme";
   const DEFAULT_DAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница"];
 
@@ -109,6 +110,14 @@
   }
 
   function loadInitialState() {
+    const currentBaseStr = JSON.stringify(window.SCHOOL_DATA || {});
+    const savedBaseStr = localStorage.getItem(BASE_KEY);
+
+    if (savedBaseStr !== currentBaseStr) {
+      localStorage.setItem(BASE_KEY, currentBaseStr);
+      localStorage.removeItem(DRAFT_KEY);
+    }
+
     try {
       const saved = localStorage.getItem(DRAFT_KEY);
       if (saved) {
@@ -139,10 +148,7 @@
       ["ed-contact-email", () => state.contacts.email, (v) => (state.contacts.email = v)],
       ["ed-contact-vk", () => state.contacts.vk, (v) => (state.contacts.vk = v)],
       ["ed-contact-tg", () => state.contacts.telegram, (v) => (state.contacts.telegram = v)],
-      ["ed-contact-map", () => state.contacts.mapNote, (v) => (state.contacts.mapNote = v)],
-      ["ed-contact-lat", () => state.contacts.mapLat, (v) => (state.contacts.mapLat = v)],
-      ["ed-contact-lon", () => state.contacts.mapLon, (v) => (state.contacts.mapLon = v)],
-      ["ed-contact-dev", () => state.contacts.developer, (v) => (state.contacts.developer = v)]
+      ["ed-contact-map", () => state.contacts.mapNote, (v) => (state.contacts.mapNote = v)]
     ];
 
     mappings.forEach(([id, getter, setter]) => {
@@ -791,7 +797,6 @@
 
   // Сброс черновика
   document.getElementById("reset-draft-btn").onclick = () => {
-    if (!window.confirm("Отменить все несохранённые правки и вернуть данные с сайта?")) return;
     localStorage.removeItem(DRAFT_KEY);
     state = normalizeData(window.SCHOOL_DATA);
     currentClass = state.schedule.classes[0] || "";
@@ -861,6 +866,11 @@
     URL.revokeObjectURL(url);
     setStatus("Готовый файл data.js скачан!", false);
   };
+
+  const previewLink = document.getElementById("preview-link");
+  if (previewLink) {
+    previewLink.onclick = () => saveDraft();
+  }
 
   initTheme();
   loadInitialState();

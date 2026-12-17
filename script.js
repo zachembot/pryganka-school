@@ -38,6 +38,22 @@
       .replace(/"/g, "&quot;");
   }
 
+  function safeUrl(url, allowDataImage = false) {
+    const raw = String(url || "").trim();
+    if (!raw) return "";
+    if (raw.startsWith("#") || raw.startsWith("/") || !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+      return raw;
+    }
+    const lower = raw.toLowerCase();
+    if (lower.startsWith("http://") || lower.startsWith("https://") || lower.startsWith("mailto:") || lower.startsWith("tel:")) {
+      return raw;
+    }
+    if (allowDataImage && lower.startsWith("data:image/")) {
+      return raw;
+    }
+    return "";
+  }
+
   // 1. Версия для слабовидящих и тёмная тема
   function initTheme() {
     const btn = document.getElementById("theme-toggle");
@@ -115,8 +131,9 @@
 
     const heroMedia = document.getElementById("hero-media");
     if (heroMedia) {
-      if (school.heroImage) {
-        heroMedia.innerHTML = `<img src="${escapeHtml(school.heroImage)}" alt="Здание школы">`;
+      const heroSrc = safeUrl(school.heroImage, true);
+      if (heroSrc) {
+        heroMedia.innerHTML = `<img src="${escapeHtml(heroSrc)}" alt="Здание школы">`;
       } else {
         heroMedia.innerHTML = `
           <div class="media-placeholder">
@@ -167,7 +184,9 @@
   }
 
   function updateBellTimer() {
-    const bells = Array.isArray(data.bells) ? data.bells : [];
+    const bells = (Array.isArray(data.bells) ? [...data.bells] : []).sort(
+      (a, b) => toMinutes(a.start) - toMinutes(b.start)
+    );
     const statusEl = document.getElementById("timer-status");
     const headlineEl = document.getElementById("timer-headline");
     const subEl = document.getElementById("timer-sub");
@@ -394,8 +413,9 @@
 
       grid.innerHTML = filtered
         .map((item) => {
-          const media = item.image
-            ? `<div class="news-thumb"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"></div>`
+          const imgSrc = safeUrl(item.image, true);
+          const media = imgSrc
+            ? `<div class="news-thumb"><img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}"></div>`
             : "";
           return `
           <article class="card card-hover news-card">
@@ -458,8 +478,9 @@
 
     grid.innerHTML = items
       .map((proj) => {
-        const media = proj.image
-          ? `<img src="${escapeHtml(proj.image)}" alt="${escapeHtml(proj.title)}">`
+        const imgSrc = safeUrl(proj.image, true);
+        const media = imgSrc
+          ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(proj.title)}">`
           : `
             <div class="media-placeholder">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -496,8 +517,9 @@
 
     grid.innerHTML = items
       .map((t) => {
-        const photo = t.image
-          ? `<img src="${escapeHtml(t.image)}" alt="${escapeHtml(t.name)}">`
+        const imgSrc = safeUrl(t.image, true);
+        const photo = imgSrc
+          ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(t.name)}">`
           : `
             <div class="media-placeholder">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -531,7 +553,7 @@
       list.innerHTML = items
         .map(
           (doc) => `
-          <a href="${escapeHtml(doc.url || "#")}" class="doc-item" target="_blank" rel="noopener noreferrer">
+          <a href="${escapeHtml(safeUrl(doc.url) || "#")}" class="doc-item" target="_blank" rel="noopener noreferrer">
             <div class="doc-info">
               <span class="doc-title">${escapeHtml(doc.title)}</span>
               ${doc.note ? `<span class="doc-note">${escapeHtml(doc.note)}</span>` : ""}
@@ -545,7 +567,7 @@
 
     const goswebLink = document.getElementById("gosweb-link");
     if (goswebLink) {
-      goswebLink.href = school.goswebUrl || "https://gosuslugi.ru";
+      goswebLink.href = safeUrl(school.goswebUrl) || "https://gosuslugi.ru";
     }
   }
 
@@ -572,11 +594,13 @@
     const socialEl = document.getElementById("social-links");
     if (socialEl) {
       const links = [];
-      if (c.vk) {
-        links.push(`<a href="${escapeHtml(c.vk)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">ВКонтакте</a>`);
+      const vkUrl = safeUrl(c.vk);
+      const tgUrl = safeUrl(c.telegram);
+      if (vkUrl) {
+        links.push(`<a href="${escapeHtml(vkUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">ВКонтакте</a>`);
       }
-      if (c.telegram) {
-        links.push(`<a href="${escapeHtml(c.telegram)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Telegram</a>`);
+      if (tgUrl) {
+        links.push(`<a href="${escapeHtml(tgUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Telegram</a>`);
       }
       socialEl.innerHTML = links.join("");
     }

@@ -21,7 +21,7 @@
 
       <div class="header-actions">
         <button type="button" id="editor-theme-toggle" class="btn btn-sm">Тёмная тема</button>
-        <a href="index.html?preview=1" target="_blank" class="btn btn-soft btn-sm">Предпросмотр</a>
+        <a href="index.html?preview=1" id="preview-link" target="_blank" class="btn btn-soft btn-sm">Предпросмотр</a>
         <a href="index.html" class="btn btn-sm">Открыть сайт</a>
         <label class="btn btn-sm" for="upload-data-input" style="margin: 0;">
           Загрузить файл data.js
@@ -157,8 +157,8 @@
 
     <!-- 8. Контакты -->
     <section class="editor-section">
-      <h2>8. Контакты и подпись</h2>
-      <p class="editor-hint">Адрес, телефон, почта, ссылки на соцсети и подпись в нижней части сайта.</p>
+      <h2>8. Контакты</h2>
+      <p class="editor-hint">Адрес, телефон, почта, ссылки на соцсети и подсказка для Яндекс Карт.</p>
       <div class="form-grid">
         <div class="field field-full">
           <label for="ed-contact-address">Адрес школы</label>
@@ -183,18 +183,6 @@
         <div class="field field-full">
           <label for="ed-contact-map">Подсказка о том, как добраться</label>
           <textarea id="ed-contact-map"></textarea>
-        </div>
-        <div class="field">
-          <label for="ed-contact-lat">Широта на карте</label>
-          <input type="text" id="ed-contact-lat" placeholder="53.9634">
-        </div>
-        <div class="field">
-          <label for="ed-contact-lon">Долгота на карте</label>
-          <input type="text" id="ed-contact-lon" placeholder="80.8067">
-        </div>
-        <div class="field field-full">
-          <label for="ed-contact-dev">Подпись разработчика внизу сайта</label>
-          <input type="text" id="ed-contact-dev">
         </div>
       </div>
     </section>
